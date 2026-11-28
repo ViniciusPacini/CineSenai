@@ -22,47 +22,173 @@ const GENERO_LABELS = {
 
 }
 
+
+
 const filmes = [
-    {
-        id: 1, titulo: 'Duna: Parte Dois', genero: 'FICCAO_CIENTIFICA', duracaoMinutos: 166,
-        urlPoster: 'https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg',
-        descricao: 'Paul Atreides une-se aos Fremen em busca de vingança.'
-    },
-    {
-        id: 2, titulo: 'Divertida Mente 2', genero: 'ANIMACAO', duracaoMinutos: 96,
-        urlPoster: 'https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg',
-        descricao: 'Riley entra na adolescência e novas emoções chegam.'
-    },
-    {
-        id: 3, titulo: 'Oppenheimer', genero: 'DRAMA', duracaoMinutos: 180,
-        urlPoster: 'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg',
-        descricao: 'A história do pai da bomba atômica.'
-    },
-    {
-        id: 4, titulo: 'Interestelar', genero: 'FICCAO_CIENTIFICA', duracaoMinutos: 169,
-        urlPoster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
-        descricao: 'Exploradores viajam através de um buraco de minhoca para salvar a humanidade.'
-    },
+  {
+    id: 1,
+    titulo: "Duna: Parte Dois",
+    genero: "FICCAO_CIENTIFICA",
+    duracaoMinutos: 166,
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+    descricao: "Paul Atreides une-se aos Fremen em busca de vingança.",
+  },
+  {
+    id: 2,
+    titulo: "Divertida Mente 2",
+    genero: "ANIMACAO",
+    duracaoMinutos: 96,
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+    descricao: "Riley entra na adolescência e novas emoções chegam.",
+  },
+  {
+    id: 3,
+    titulo: "Oppenheimer",
+    genero: "DRAMA",
+    duracaoMinutos: 180,
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    descricao: "A história do pai da bomba atômica.",
+  },
+  {
+    id: 4,
+    titulo: "Interestelar",
+    genero: "FICCAO_CIENTIFICA",
+    duracaoMinutos: 169,
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    descricao:
+      "Exploradores viajam através de um buraco de minhoca para salvar a humanidade.",
+  },
+  {
+    id: 5,
+    titulo: "Parasita",
+    genero: "DRAMA",
+    duracaoMinutos: 132,
+    // confirmado em busca
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    descricao: "Uma família pobre se infiltra na vida de uma família rica.",
+  },
+  {
+    id: 6,
+    titulo: "Homem-Aranha: No Aranhaverso",
+    genero: "ANIMACAO",
+    duracaoMinutos: 117,
+    // não verificado
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+    descricao: "Miles Morales descobre um multiverso de heróis aranha.",
+  },
+  {
+    id: 7,
+    titulo: "Blade Runner 2049",
+    genero: "FICCAO_CIENTIFICA",
+    duracaoMinutos: 164,
+    // não verificado
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    descricao:
+      "Um novo replicante descobre um segredo que pode mudar a sociedade.",
+  },
+  {
+    id: 8,
+    titulo: "Matrix",
+    genero: "FICCAO_CIENTIFICA",
+    duracaoMinutos: 136,
+    // não verificado
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+    descricao: "Um hacker descobre que a realidade é uma simulação.",
+  },
+  {
+    id: 9,
+    titulo: "O Poderoso Chefão",
+    genero: "DRAMA",
+    duracaoMinutos: 175,
+    // não verificado
+    urlPoster:
+      "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    descricao: "A saga de uma família mafiosa e a sucessão do poder.",
+  },
 ];
 
 export const Home = () => {
     
     const [search, setSearch] = useState("");
+    const [selectedGenre, setSelectedGenre] = useState("");
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const featuredMovies = filmes.slice(0, 5);
+    const featuredMovie = featuredMovies[activeIndex]
 
     const filteredFilmes = filmes.filter((filme) => {
 
         const matchesSearch = filme.titulo.toLowerCase().includes(search.toLowerCase()) || (filme.descricao &&  filme.descricao.toLowerCase().includes(search.toLowerCase()));
     
-    return matchesSearch;
+    const matchesGenre = selectedGenre === "" || filme.genero === selectedGenre;
+
+    return matchesSearch && matchesGenre;
 
     });
 
     return (
         <div className="container">
+
+        {featuredMovie && (
+            <div
+            className="featured-banner"
+            key={featuredMovie.id}
+            style={{backgroundImage: featuredMovie.urlPoster ? `url(${featuredMovie.urlPoster})` : 'none'}}
+            >
+                <div className="featured-content">
+                    <span className="badge badge-primary featured-badge">Em Destaque</span>
+                    <h1 className="featured-title">{featuredMovie.titulo}</h1>
+                    <p className="featured-desc">
+                        {featuredMovie.descricao
+                        ? featuredMovie.descricao.substring(0, 180) + ".." 
+                        : "Sem descrição disponível."
+                        }
+                    </p>
+                    
+                    <div className="featured-actions">
+                        <span className="featured-meta">
+                            <strong>Duração: </strong>{featuredMovie.duracaoMinutos}
+                        </span>
+
+                    <span className="badge badge-success">
+                        {GENERO_LABELS[featuredMovie.genero] || featuredMovie.genero}
+                    </span>
+
+                    <a href={`/sessoes?filmeId${featuredMovie.id}`} className="btn btn-primary featured-cta">Ver Sessões</a>
+                    </div>
+                </div>
+
+                {featuredMovies.length > 1 && (
+                    <div className="featured-dots">
+                        {featuredMovies.map((filme, index) => (
+                            <button
+                            key={filme.id}
+                            type="button"
+                            className={'featured-dot' + (index === activeIndex ? 'featured-dot--active' : '')}
+                            aria-label={`Mostrar destaque ${filme.titulo}`}
+                            onClick={() => setActiveIndex(index)}
+                            
+                            />
+                        ))}
+
+                    </div>
+                )}
+            </div>
+        )}
+
+
             <div className="page-header catalog-header">
                 <h2 className="catalog-title">Nosso Catálogo</h2>
 
-                <div className="catalogo-filters">
+                <div className="catalog-filters">
                     <div className="filter-search">
                         <input type="text"
                         className="form-control"
@@ -72,6 +198,25 @@ export const Home = () => {
                         />
 
                     </div>
+                <div className="filter-genre">
+                    <select 
+                    className="form-control"
+                    value={selectedGenre}
+                    onChange={(e) => setSelectedGenre(e.target.value)}
+                    >
+                        <option value="">Todos os Gêneros</option>
+                        {Object.entries(GENERO_LABELS).map(([value, label]) => (
+                            <option key={value} value={value}>{label}</option>
+                        ))}
+                    </select>
+
+                {(search !== "" || selectedGenre !== "" ) && (
+                    <button className="btn btn-secondary" onClick={() => {setSearch(""); setSelectedGenre("");}}>
+                        Limpar
+                    </button>
+                )}
+
+                    </div>    
 
                 </div>
             </div>
