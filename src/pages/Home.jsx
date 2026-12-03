@@ -1,6 +1,7 @@
 import { useEffect, useState } from  "react"
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
+import { api } from "../services/api";
 
 const GENERO_LABELS = {
     ACAO: "Ação",
@@ -24,18 +25,50 @@ const GENERO_LABELS = {
 
 
 export const Home = () => {
+
+    // 3 variaveis no estado
+    // Nome, Funcao para Alterar, Valor Inicial
+    const[filmes, setFilmes] = useState([]);
+
+    const carregarFilmes = async () => {
+        setLoading(true);
+        setErro('');
+
+    //Try (Tentar) / Catch (Pegar)
+        try {
+
+        const data = await api.filmes.listar();
+        setFilmes(data)
+
+      } catch (err) {
+        setErro('Erro ao carregar catálogo de filmes.')
+      } 
+      // Executa no caso Try e no caso Catch
+      finally {
+        setLoading(false)
+      }
+    };
+
+    // Ao carregar a página carregue os filme
+    // Função (Diz o que fazer)
+    // Array de Dependencias
+    useEffect(
+    () => {carregarFilmes()},
+    []
+    );
+
+    // loading, erro
+    const[loading, setLoading] = useState(true);
+    const[erro, setErro] = useState('');
+    
     
     const [search, setSearch] = useState("");
     const [selectedGenre, setSelectedGenre] = useState("");
     const [activeIndex, setActiveIndex] = useState(0);
 
-    const [filmes, setFilmes] = useState([]);
+    
 
-    useEffect(() => {
-        fetch("/api/filmes")
-        .then((resposta) => resposta.json())
-        .then((dados) => setFilmes(dados));
-    }, []);
+
 
     const featuredMovies = filmes.slice(0, 5);
     const featuredMovie = featuredMovies[activeIndex]

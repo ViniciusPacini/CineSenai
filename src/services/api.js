@@ -1,4 +1,9 @@
 
+// Arquivo que contem as rotas para se comunicar com o backend
+
+import { data } from "react-router-dom";
+
+// Token para login
 
 const getAuthHeaders = () => {
     const token = localStorage.getItem("token");
@@ -75,6 +80,33 @@ export const api = {
  },
 
  sessoes: {
-    
+    // listarPorFilme e listarPorData                //QUERY PARAMETERS
+    listarPorFilme: (filmeId) => request(`/api/sessoes?filmeId=${filmeId}`), 
+    listarPorData: (data) => request(`/api/sessoes?data=${data}`),
+    listarAssentos: (id) => request(`/api/sessoes/${id}/assentos`),
+    // buscarPorId, criar e deletar
+    buscarPorId: (id) => request(`/api/sessoes/${id}`),
+    criar: (sessoes) => request("/api/sessoes", {method: "POST", body: JSON.stringify(sessoes)}),
+    deletar: (id) => request(`/api/sessoes/${id}`, {method: "DELETE"})
+ },
+
+ avaliacoes: {
+    listar: (filmeId) => request(`api/filmes/${filmeId}/avaliacoes`),
+    criar: (filmeId, avaliacao) => request(`/api/filmes/${filmeId}/avaliacoes`, {method: "POST", body: JSON.stringify(avaliacao)})
+ },
+
+ admin: {
+    listarReservas: () => request("api/filmes/reservas"),
+    gerarRelatorio: () => request("/api/admin/relatorios"),
+    promoverUsuario: (id) => request(`/api/admin/usuarios/${id}/promover`, {method: "PATCH"})
+ },
+
+ reservas: {
+    listarMihas: () => request("/api/reservas/minhas"),
+    cancelar: (id) => request(`/api/reservas/${id}`, {method: "DELETE"}),
+    criar: (sessaoiD, assentoIds) => request('/apireservas', {method: "POST", body: JSON.stringify(sessaoId, assentoIds)})
  }
+
+
+
 };
