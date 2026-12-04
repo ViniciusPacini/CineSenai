@@ -1,17 +1,26 @@
 
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
-
+import { Rodape } from "./components/Rodape";
+import { DetalheFilme } from "./pages/DetalheFilme";
+import { Login } from "./pages/Login"
 
 function App() {
 
   return (
-    <>
-      <Navbar />
-     
-      <Home />
-      
-    </>
+    <BrowserRouter>
+    <Navbar />
+    
+    <Routes>
+      <Route path="/" element={<Home />} />
+     <Route path="/filmes/:id" element={<DetalheFilme />} />
+     <Route path="*" element={<Home />} />
+     <Route path="/login" element={<Login />} />
+    </Routes>
+  
+    <Rodape />
+    </BrowserRouter>
   );
 }
 
