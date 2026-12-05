@@ -111,7 +111,7 @@ export const Home = () => {
                                 {GENERO_LABELS[featuredMovie.genero] || featuredMovie.genero}
                             </span>
 
-                            <a href={`/sessoes?filmeId${featuredMovie.id}`} className="btn btn-primary featured-cta">Ver Sessões</a>
+                            <a href={`/sessoes?filmeId=${featuredMovie.id}`} className="btn btn-primary featured-cta">Ver Sessões</a>
                         </div>
                     </div>
 
@@ -202,6 +202,7 @@ export const Home = () => {
                             {filteredFilmes.map((filme) => (
                                 <FilmeCard
                                     key={filme.id}
+                                    id={filme.id}
                                     titulo={filme.titulo}
                                     genero={filme.genero}
                                     duracaoMinutos={filme.duracaoMinutos}
