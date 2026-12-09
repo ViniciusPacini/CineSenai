@@ -1,11 +1,22 @@
 import "./Navbar.css";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from '../context/AuthContext';
+
+
+
 
 export const Navbar = () => {
     // useLocation -> Te dá o link atual
   const location = useLocation();
   const isActive = (path) => (location.pathname === path ? 'active' : '')
- 
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+   const sair = () => {
+    logout();
+    navigate('/login');
+  };
+  
     return (
         <nav className="navbar glass">
             <div className="navbar-container">
@@ -18,13 +29,24 @@ export const Navbar = () => {
 
                 <div className="navbar-links">
                     <Link to="/" className={`nav-link ${isActive("/")}`} >Catálogo</Link> 
-                    <Link to="/sessoes" className={`nav-link ${isActive("/sessoes")}`} >Sessoões</Link> 
+                    <Link to="/sessoes" className={`nav-link ${isActive("/sessoes")}`} >Sessões</Link> 
+                {user && <NavLink to="/minhas-reservas" className="nav-link">Minhas Reservas</NavLink>}
+                {user && user.cargo === 'ADMIN' && <NavLink to="/admin" className="nav-link">Painel Admin</NavLink>}
                 </div>
 
-                <div className="navbar-auth">
-                    <Link to="/login" className="navbar-login-btn">Entrar</Link>
-                    
-                </div>
+                        <div className="navbar-auth">
+          {user ? (
+            <div className="navbar-user-info">
+              <div className="navbar-user-badge">
+                <span className="navbar-user-name">{user.nome}</span>
+                <span className="navbar-user-role">{user.cargo}</span>
+              </div>
+              <button onClick={sair} className="navbar-logout-btn">Sair</button>
+            </div>
+          ) : (
+            <Link to="/login" className="navbar-login-btn">Entrar</Link>
+          )}
+        </div>
             </div>
         </nav>
     );
