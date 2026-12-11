@@ -8,6 +8,7 @@ import { Login } from "./pages/Login"
 import { Sessoes } from "./pages/Sessoes";
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { ReservaAssentos } from './pages/ReservaAssentos';
 
 function App() {
 
@@ -17,17 +18,25 @@ function App() {
     <Navbar />
     
     <Routes>
+    
       <Route path="/" element={<Home />} />
      <Route path="/filmes/:id" element={<DetalheFilme />} />
      <Route path="*" element={<Home />} />
      <Route path="/login" element={<Login />} />
      <Route path="/sessoes" element={<Sessoes /> } />
+     
      <Route path="/minhas-reservas" element={
      <ProtectedRoute><h1 className="container">Em breve</h1></ProtectedRoute>
      } />
+     
      <Route path="/admin" element={
      <ProtectedRoute somenteAdmin><h1 className="container">Em breve</h1></ProtectedRoute>
      } />
+
+    <Route path="/reservas/nova/:sessaoId" element={
+  <ProtectedRoute><ReservaAssentos /></ProtectedRoute>
+} />
+  
     </Routes>
   
     <Rodape />

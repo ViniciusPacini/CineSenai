@@ -1,7 +1,7 @@
 
 // Arquivo que contem as rotas para se comunicar com o backend
 
-import { data } from "react-router-dom";
+
 
 // Token para login
 
@@ -31,7 +31,7 @@ const request = async (url, option = {}) => {
     }
 
     if (!response.ok) {
-        const erroData = await response.json().catch(() => ({}));
+        const errorData = await response.json().catch(() => ({}));
 
         throw new Error(
             errorData.mensagem || errorData.message || `Erro na requisição (Status: ${response.status})`
@@ -86,7 +86,7 @@ export const api = {
     listarAssentos: (id) => request(`/api/sessoes/${id}/assentos`),
     // buscarPorId, criar e deletar
     buscarPorId: (id) => request(`/api/sessoes/${id}`),
-    criar: (sessoes) => request("/api/sessoes", {method: "POST", body: JSON.stringify(sessoes)}),
+    criar: (filme) => request("/api/sessoes", {method: "POST", body: JSON.stringify(filme)}),
     deletar: (id) => request(`/api/sessoes/${id}`, {method: "DELETE"})
  },
 
@@ -104,7 +104,7 @@ export const api = {
  reservas: {
     listarMihas: () => request("/api/reservas/minhas"),
     cancelar: (id) => request(`/api/reservas/${id}`, {method: "DELETE"}),
-    criar: (sessaoiD, assentoIds) => request('/apireservas', {method: "POST", body: JSON.stringify(sessaoId, assentoIds)})
+    criar: (sessaoId, assentoIds) => request('/api/reservas', {method: "POST", body: JSON.stringify({sessaoId, assentoIds})})
  }
 
 
